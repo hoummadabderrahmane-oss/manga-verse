@@ -1,0 +1,11 @@
+MangaDex	GET	https://api.mangadex.org/manga?limit=3&includes[]=cover_art&contentRating[]=safe	2026-12-10T21:14:28Z	200
+Kitsu	GET	https://kitsu.io/api/edge/manga?page[limit]=3	2026-12-10T21:14:28Z	200
+Jikan	GET	https://api.jikan.moe/v4/manga?limit=3	2026-12-10T21:14:28Z	000
+MangaUpdates	POST	https://api.mangaupdates.com/v1/series/search	2026-12-10T21:14:28Z	200
+Shikimori	GET	https://shikimori.one/api/mangas?limit=3	2026-12-10T21:14:28Z	200
+AniList	POST	https://graphql.anilist.co	2026-12-10T21:17:00Z	200
+MangaUpdates	GET	https://api.mangaupdates.com/v1/series/38054903440	2026-12-10T21:17:00Z	200
+Shikimori	GET	https://shikimori.one/api/mangas/1	2026-12-10T21:17:00Z	200
+Kitsu	GET	https://kitsu.io/api/edge/manga/1	2026-12-10T21:17:00Z	200
+MangaDex	GET	https://api.mangadex.org/manga/dc07afaa-...	2026-12-10T21:17:00Z	200
+Jikan	GET	https://api.jikan.moe/v4/manga?q=crown&limit=5	2026-12-10T21:17:00Z	000

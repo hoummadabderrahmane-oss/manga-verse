@@ -1,0 +1,61 @@
+# Local development stack: PostgreSQL, Redis, the API, and a one-shot migration job.
+# Copy .env.example to .env and change MANGAVERSE_SECRET_KEY before using this anywhere real.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: mangaverse
+      POSTGRES_PASSWORD: mangaverse
+      POSTGRES_DB: mangaverse
+    ports:
+      - "5432:5432"
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mangaverse -d mangaverse"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: .
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      MANGAVERSE_DATABASE_URL: postgresql+psycopg://mangaverse:mangaverse@db:5432/mangaverse
+      MANGAVERSE_REDIS_URL: redis://redis:6379/0
+      MANGAVERSE_SECRET_KEY: ${MANGAVERSE_SECRET_KEY:-dev-only-change-me-dev-only-change-me}
+      MANGAVERSE_ADMIN_API_KEY: ${MANGAVERSE_ADMIN_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MANGAVERSE_ENV: development
+      MANGAVERSE_DATABASE_URL: postgresql+psycopg://mangaverse:mangaverse@db:5432/mangaverse
+      MANGAVERSE_REDIS_URL: redis://redis:6379/0
+      MANGAVERSE_SECRET_KEY: ${MANGAVERSE_SECRET_KEY:-dev-only-change-me-dev-only-change-me}
+      MANGAVERSE_ADMIN_API_KEY: ${MANGAVERSE_ADMIN_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  dbdata:
