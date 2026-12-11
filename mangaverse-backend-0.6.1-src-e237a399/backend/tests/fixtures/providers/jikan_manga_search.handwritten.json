@@ -1,0 +1,31 @@
+{
+  "_note": "HAND-WRITTEN FIXTURE, NOT A LIVE CAPTURE. api.jikan.moe did not answer from the build machine (curl exit 28, HTTP 000, three attempts on 2026-12-10), so this file follows the documented Jikan v4 /manga response shape with invented titles. It tests the adapter's field mapping only; it is not evidence of the live API's current shape.",
+  "pagination": {"last_visible_page": 1, "has_next_page": false, "current_page": 1, "items": {"count": 1, "total": 1, "per_page": 5}},
+  "data": [
+    {
+      "mal_id": 900001,
+      "url": "https://myanimelist.net/manga/900001",
+      "images": {
+        "jpg": {"image_url": "https://cdn.example/manga/900001.jpg", "large_image_url": "https://cdn.example/manga/900001l.jpg"},
+        "webp": {"image_url": "https://cdn.example/manga/900001.webp", "large_image_url": "https://cdn.example/manga/900001l.webp"}
+      },
+      "approved": true,
+      "titles": [{"type": "Default", "title": "Lantern of Ashfall"}, {"type": "Japanese", "title": "Hai no Chouchin"}],
+      "title": "Lantern of Ashfall",
+      "title_english": "Lantern of Ashfall",
+      "title_japanese": "Hai no Chouchin",
+      "title_synonyms": ["Ashfall Lantern"],
+      "type": "Manhwa",
+      "chapters": 84,
+      "volumes": null,
+      "status": "Publishing",
+      "published": {"from": "2021-03-01T00:00:00+00:00", "to": null, "prop": {"from": {"day": 1, "month": 3, "year": 2021}, "to": {"day": 0, "month": 0, "year": 0}}, "string": "Mar 1, 2021 to ?"},
+      "score": 7.81,
+      "scored_by": 4120,
+      "synopsis": "A lamplighter in a city that never sees the sun follows a rumour about the last fire.",
+      "genres": [{"mal_id": 2, "type": "manga", "name": "Adventure", "url": "https://myanimelist.net/manga/genre/2"}],
+      "themes": [{"mal_id": 77, "type": "manga", "name": "Historical", "url": "https://myanimelist.net/manga/genre/77"}],
+      "authors": [{"mal_id": 5001, "type": "people", "name": "Ito Renji", "url": "https://myanimelist.net/people/5001"}]
+    }
+  ]
+}
