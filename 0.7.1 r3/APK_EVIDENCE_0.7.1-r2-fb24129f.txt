@@ -1,0 +1,38 @@
+APK VERIFICATION EVIDENCE - 2026-12-12
+
+$ sha256sum mangaverse-0.7.1-r2-standard.apk
+36d8a8395834d6fb8ebdd4d61b5e8180f047e814a4c99eed42f420d8860c42b9  mangaverse-0.7.1-r2-standard.apk
+$ aapt2 dump badging mangaverse-0.7.1-r2-standard.apk | head -1
+package: name='com.mangaverse.app' versionCode='17' versionName='0.7.1-phase5-r2-debug' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+$ apksigner verify --verbose --print-certs mangaverse-0.7.1-r2-standard.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: e2fc68107e67149bc31ec4db3649bc0a88dafeec87bd4ebd6087a234f06ac4e0
+Signer #1 certificate SHA-1 digest: 39d3638472bc4cae622c51ed24af6607828c30c5
+Signer #1 certificate MD5 digest: 89f2778642ecafb60a3dc4b0b411cd99
+
+$ sha256sum mangaverse-0.7.1-r2-GATETEST.apk
+8dacf0ca94e361b18d6504b818fee5ee80dc324a1dcf2cdca653ee97e89cd6a1  mangaverse-0.7.1-r2-GATETEST.apk
+$ aapt2 dump badging mangaverse-0.7.1-r2-GATETEST.apk | head -1
+package: name='com.mangaverse.app.gatetest' versionCode='17' versionName='0.7.1-phase5-r2-GATETEST-debug' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+$ apksigner verify --verbose --print-certs mangaverse-0.7.1-r2-GATETEST.apk
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: e2fc68107e67149bc31ec4db3649bc0a88dafeec87bd4ebd6087a234f06ac4e0
+Signer #1 certificate SHA-1 digest: 39d3638472bc4cae622c51ed24af6607828c30c5
+Signer #1 certificate MD5 digest: 89f2778642ecafb60a3dc4b0b411cd99
+
