@@ -1,0 +1,8 @@
+# MangaVerse 0.7.1 delivery manifest
+# generated 2026-12-12
+# sha256  size_bytes  file
+2b5577de3c7919b359b377099e9f3faa36d24a846301cca885ca15559b0c95a7  11345502  mangaverse-0.7.1-phase5-standard.apk
+5121b944eae67eb553087c37ebd5901317bee4ea6033adbf241054885cb2f90d  11345506  mangaverse-0.7.1-phase5-GATETEST.apk
+202a35b9c530a1cc1c79abb966785a1e1850251660d30b2ad20c6f8980786131  1109936  mangaverse-android-0.7.1-src.zip
+2057cb9829de0b2109ea083748f928434193bb2bca73d82e08e2b47f6ca0e766  173472  mangaverse-backend-0.6.1-src.zip
+fb23200b9938215a96bb888d2ed82b4cdfb90a0e67aa3deb35010356beb799fc  2817  TEST_REPORT_0.7.1.md
