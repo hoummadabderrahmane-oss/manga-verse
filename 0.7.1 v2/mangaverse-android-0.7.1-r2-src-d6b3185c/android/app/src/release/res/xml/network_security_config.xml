@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Release network policy.
+
+  Cleartext is permitted at the platform level because the owner's backend runs on his own PC on the local
+  network and speaks HTTP. Android cannot scope that to a host the user types in at runtime, so the limit is
+  enforced in the app instead: app.data.remote.CleartextPolicy allows plain HTTP only to a private or
+  loopback address, and only after the user turns on "Allow plain-HTTP local server" in Profile. Public
+  hosts must be https.
+
+  This does not affect the WebView: BrowserScreen sets MIXED_CONTENT_NEVER_ALLOW, so a page loaded over
+  https can never pull an http subresource.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
